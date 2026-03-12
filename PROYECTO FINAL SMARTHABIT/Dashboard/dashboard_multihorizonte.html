@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Consumption Dashboard</title>
+
+    <!-- Fuente -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="static/dashboard_multihorizonte.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <!-- ================= SIDEBAR ================= -->
+        <aside class="sidebar">
+
+            <!-- LOGO / TÍTULO -->
+            <div class="logo">
+                <span class="logo-main">Smart</span>
+                <span class="logo-sub">Consumption</span>
+                <span class="logo-desc">AI Dashboard</span>
+            </div>
+
+            <!-- NAVEGACIÓN -->
+            <nav class="sidebar-nav">
+                <button class="nav-item active" onclick="mostrarSeccion('predicciones', this)">
+                    <i class="fa-solid fa-chart-pie"></i> <span>Predicciones</span>
+                </button>
+                <button class="nav-item" onclick="mostrarSeccion('ahorro', this)">
+                    <i class="fa-solid fa-piggy-bank"></i> <span>Ahorro</span>
+                </button>
+                <button class="nav-item" onclick="mostrarSeccion('analitica', this)">
+                    <i class="fa-solid fa-chart-line"></i> <span>Análisis</span>
+                </button>
+                <button class="nav-item" onclick="mostrarSeccion('alertas', this)">
+                    <i class="fa-solid fa-bell"></i> <span>Alertas</span>
+                </button>
+                <button class="nav-item" onclick="mostrarSeccion('datos', this)">
+                    <i class="fa-solid fa-table"></i> <span>Datos</span>
+                </button>
+            </nav>
+
+        </aside>
+        <!-- ================= CONTENIDO ================= -->
+        <main class="main">
+            <div class="view">
+
+                <!-- ================= PREDICCIONES ================= -->
+                <section id="predicciones" class="section active">
+
+                    <!-- PANEL DE CONTROL -->
+                    <div class="panel">
+                        <h2>Panel de Control</h2>
+
+                        <div class="controls">
+                            <div>
+                                <label>Horizonte</label>
+                                <select id="horizonSelect">
+                                    <option value="1">1 hora</option>
+                                    <option value="6">6 horas</option>
+                                    <option value="12">12 horas</option>
+                                    <option value="24">24 horas</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label>Variable</label>
+                                <select id="variableSelect">
+                                    <option value="energia">Energía (kWh)</option>
+                                    <option value="agua">Agua (Litros)</option>
+                                    <option value="costo">Costo (USD)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KPIs -->
+                    <div class="panel">
+                        <div class="kpi-box">
+                            <div class="kpi">
+                                <div class="kpi-title">MAE</div>
+                                <div class="kpi-value" id="kpi_mae">--</div>
+                            </div>
+
+                            <div class="kpi">
+                                <div class="kpi-title">MAPE</div>
+                                <div class="kpi-value" id="kpi_mape">-- %</div>
+                            </div>
+
+                            <div class="kpi">
+                                <div class="kpi-title">Datos</div>
+                                <div class="kpi-value" id="kpi_points">--</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GRÁFICO -->
+                    <div class="panel">
+                        <h2 class="section-title">Predicción vs Consumo Real</h2>
+                        <canvas id="chart"></canvas>
+                    </div>
+
+                </section>
+
+                <!-- ================= AHORRO ================= -->
+                <section id="ahorro" class="section">
+                    <h2 class="section-title"><i class="fa-solid fa-piggy-bank"></i> Estimación de Ahorro</h2>
+                    
+                    <!-- EXPLICACIÓN INTRODUCTORIA -->
+                    <div class="panel" style="margin-bottom: 25px;">
+                        <p style="font-size: 1.1em; line-height: 1.6; color: #e6e6e6; margin: 0;">
+                            Con <strong>SmartHabit AI</strong>, puedes reducir tu facturación de manera inteligente sin sacrificar el confort en tu hogar. 
+                            La siguiente tabla proyecta tu potencial de ahorro si lograras aplicar medidas de eficiencia recomendadas (por ejemplo, reducir el uso en horas pico o apagar dispositivos en stand-by), asumiendo una <strong>reducción del 10%</strong> en tu perfil de consumo.
+                        </p>
+                    </div>
+
+                    <div class="kpi-box" id="kpiAhorroBox"></div>
+
+                    <!-- TIPS PARA AHORRAR -->
+                    <div class="panel" style="margin-top: 25px;">
+                        <h3 style="color: #D4AF37; margin-top: 0; margin-bottom: 15px; font-size: 1.2em;">¿Cómo materializar este ahorro?</h3>
+                        <ul style="color: #ccc; line-height: 1.8; margin: 0; padding-left: 20px;">
+                            <li><strong>Identifica patrones:</strong> Explora la pestaña de <em>Análisis</em> para descubrir qué días y horas presentan picos de consumo innecesarios.</li>
+                            <li><strong>Actúa a tiempo:</strong> Revisa las <em>Alertas Inteligentes</em> para reaccionar ante consumos anómalos o excesivos antes de que impacten tu bolsillo.</li>
+                            <li><strong>Optimización predictiva:</strong> Conoce tu consumo futuro con nuestras <em>Predicciones</em> (hasta 24h) y planifica el uso de electrodomésticos de alto impacto fuera de los horarios más costosos.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- ================= ANALÍTICA ================= -->
+                <section id="analitica" class="section">
+                    <h2 class="section-title"><i class="fa-solid fa-chart-simple"></i> Análisis Avanzado</h2>
+
+                    <div class="kpi-advanced-box">
+                        <div class="kpi-advanced">
+                            <div class="kpi-advanced-title">Promedio Energía</div>
+                            <div class="kpi-advanced-value" id="kpi_avg_energy">--</div>
+                        </div>
+
+                        <div class="kpi-advanced">
+                            <div class="kpi-advanced-title">Consumo Máximo</div>
+                            <div class="kpi-advanced-value" id="kpi_peak_day">--</div>
+                        </div>
+
+                        <div class="kpi-advanced">
+                            <div class="kpi-advanced-title">Día Más Costoso</div>
+                            <div class="kpi-advanced-value" id="kpi_expensive_day">--</div>
+                        </div>
+                    </div>
+
+                    <div class="chart-grid">
+                        <div class="chart-container full-width">
+                            <canvas id="chart_combo"></canvas>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="chart_top5"></canvas>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="chart_hourly"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= ALERTAS ================= -->
+                <section id="alertas" class="section">
+                    <h2 class="section-title"><i class="fa-solid fa-triangle-exclamation"></i> Alertas Inteligentes</h2>
+                    <div class="alertas-container">
+                        <div id="alertasLista"></div>
+                    </div>
+                </section>
+
+                <!-- ================= DATOS ================= -->
+                <section id="datos" class="section">
+                    <h2 class="section-title"><i class="fa-solid fa-clipboard-list"></i> Datos Reales vs Predicción</h2>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Timestamp</th>
+                                    <th>Real</th>
+                                    <th>Predicción</th>
+                                    <th>Error</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaDatos"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="static/dashboard_multihorizonte.js"></script>
+
+    <!-- ================= NAVEGACIÓN ================= -->
+    <script>
+        function mostrarSeccion(id, btn) {
+            document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+            document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
+
+            document.getElementById(id).classList.add("active");
+            btn.classList.add("active");
+        }
+    </script>
+
+</body>
+
+</html>
